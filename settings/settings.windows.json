@@ -1,0 +1,62 @@
+{
+  "env": {
+    "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "& \"{python}\" \"{home}/.claude/skills/claude-brain/scripts/brain_sync.py\" start",
+            "shell": "powershell",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "& \"{python}\" \"{home}/.claude/skills/claude-brain/scripts/brain_sync.py\" end",
+            "shell": "powershell",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "& \"{python}\" \"{home}/.claude/hooks/advisor_stop_check.py\"",
+            "shell": "powershell",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "& \"{python}\" \"{home}/.claude/hooks/todos_sync_reminder.py\"",
+            "shell": "powershell",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "defaultShell": "powershell",
+  "statusLine": {
+    "type": "command",
+    "command": "{python} \"{home}/.claude/statusline-usage.py\"",
+    "padding": 0
+  }
+}

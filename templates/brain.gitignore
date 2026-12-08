@@ -1,0 +1,25 @@
+# Allowlist: everything is ignored unless listed below.
+/*
+
+!/.gitignore
+!/.gitattributes
+!/CLAUDE.md
+!/settings.base.json
+!/settings.windows.json
+!/settings.posix.json
+!/history.jsonl
+!/say.ps1
+!/win-focus-restore.ps1
+!/statusline-usage.py
+
+!/hooks/
+!/machines/
+!/os/
+!/projects/
+!/scrapers/
+!/scripts/
+!/skills/
+
+/skills/.trash/
+/skills/synced/
+__pycache__/

@@ -1,0 +1,3 @@
+history.jsonl merge=union
+*.json merge=claude-json
+*.png binary

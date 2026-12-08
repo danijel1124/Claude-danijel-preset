@@ -1,0 +1,80 @@
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(curl*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "enabledPlugins": {
+    "cc-plugin-you-should-know@builtin": true
+  },
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    },
+    "cc-plugin-easel@builtin": {
+      "options": {
+        "autoCharts": true
+      }
+    }
+  },
+  "language": "german",
+  "feedbackDrafts": "notify",
+  "effortLevel": "high",
+  "askUserQuestionTimeout": "never",
+  "dialogExpiry": "never",
+  "minimumVersion": "2.1.325",
+  "editorMode": "normal",
+  "switchModelsOnFlag": false,
+  "autoContinueAtUsageLimit": true,
+  "terminalProgressBarEnabled": false,
+  "remoteControlAtStartup": true,
+  "crossSessionInbound": "accept",
+  "prefersReducedMotion": true,
+  "advisorModel": "opus",
+  "autoUpdatesChannel": "stable",
+  "tui": "fullscreen",
+  "theme": "dark",
+  "idleCompaction": false,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "axScreenReader": false,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "medium"
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  }
+}

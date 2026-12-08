@@ -1,0 +1,53 @@
+#!/bin/sh
+# no-agent-cron: run a check command now and then every INTERVAL seconds, with no
+# model involved. Stay silent while the check prints nothing; as soon as it
+# prints something, pass that on and exit 0, so whoever started this (Claude, as
+# a background command) is woken up only when there is news.
+#
+# usage: no-agent-cron INTERVAL_SECONDS CHECK_COMMAND [ARGS...]
+#
+# The check command decides: empty stdout + exit 0 = nothing new, keep waiting;
+# non-empty stdout + exit 0 = news, stop and print it; non-zero exit = failure.
+# Up to MAX_FAILS (default 3) failures in a row are tolerated (network hiccups);
+# then it stops with exit 2 and prints the last error. Optional MAX_RUNS stops
+# it with exit 3 after that many silent checks. If sleep fails, it stops with exit 2
+# instead of looping without pause.
+set -u
+
+if [ "$#" -lt 2 ]; then
+	echo "usage: no-agent-cron INTERVAL_SECONDS CHECK_COMMAND [ARGS...]" >&2
+	exit 64
+fi
+interval=$1
+shift
+max_fails=${MAX_FAILS:-3}
+max_runs=${MAX_RUNS:-0}
+fails=0
+runs=0
+
+while :; do
+	out=$("$@" 2>&1)
+	rc=$?
+	if [ "$rc" -ne 0 ]; then
+		fails=$((fails + 1))
+		if [ "$fails" -ge "$max_fails" ]; then
+			echo "no-agent-cron: check failed $fails times in a row (exit $rc):"
+			echo "$out"
+			exit 2
+		fi
+	elif [ -n "$out" ]; then
+		echo "$out"
+		exit 0
+	else
+		fails=0
+	fi
+	runs=$((runs + 1))
+	if [ "$max_runs" -gt 0 ] && [ "$runs" -ge "$max_runs" ]; then
+		echo "no-agent-cron: $runs checks without news, stopping (MAX_RUNS)."
+		exit 3
+	fi
+	if ! sleep "$interval"; then
+		echo "no-agent-cron: sleep failed, stopping to avoid a tight loop."
+		exit 2
+	fi
+done

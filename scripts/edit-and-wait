@@ -1,0 +1,13 @@
+#!/bin/sh
+# edit-and-wait <file> [title] - opens <file> in nano in a new window of the
+# user's screen session (screen -S danijel) and returns when that nano is
+# closed: the window runs nano and then removes a marker file, this script
+# waits for the marker to disappear. Prints whether the file was changed.
+# Run it in the background (run_in_background) and read its output afterwards.
+f=$1; title=${2:-Editor}
+[ -f "$f" ] || { echo "Datei fehlt: $f" >&2; exit 1; }
+marker=$(mktemp -t edit-and-wait.XXXXXX)
+before=$(md5sum "$f" | cut -d' ' -f1)
+screen -S danijel -X screen -t "$title" sh -c "nano '$f'; rm -f '$marker'" || { rm -f "$marker"; exit 1; }
+while [ -e "$marker" ]; do sleep 1; done
+[ "$(md5sum "$f" | cut -d' ' -f1)" = "$before" ] && echo "geschlossen, unveraendert" || echo "geschlossen, geaendert"

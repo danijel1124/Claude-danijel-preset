@@ -1,0 +1,17 @@
+#!/bin/sh
+# Make a (commented) unified diff readable with a screen reader, which does not
+# read "+" and "-" at the start of a line: added lines start with "plus: ",
+# removed ones with "minus: ", unchanged context lines with four spaces.
+# Headers (diff, index, ---, +++, @@) and comments (##) stay as they are.
+# usage: diff-lesbar <file>   (rewrites the file in place)
+set -eu
+f=$1
+tmp=$(mktemp)
+awk '
+/^(diff |index |@@|##|--- a\/|\+\+\+ b\/|--- \/dev\/null|\+\+\+ \/dev\/null)/ { print; next }
+/^\+/ { print "plus: " substr($0, 2); next }
+/^-/  { print "minus: " substr($0, 2); next }
+/^ /  { print "    " substr($0, 2); next }
+{ print }
+' "$f" >"$tmp"
+mv "$tmp" "$f"
